@@ -1099,6 +1099,16 @@ string
 <td>
 </td>
 </tr>
+<tr>
+<td>
+<code>insecureSkipHostKeyVerification</code></br>
+<em>
+bool
+</em>
+</td>
+<td>
+</td>
+</tr>
 </tbody>
 </table>
 <h3 id="controlplane.antrea.io/v1beta2.BundleServerAuthConfiguration">BundleServerAuthConfiguration
@@ -4044,8 +4054,8 @@ string
 </em>
 </td>
 <td>
-<p>The URL of the bundle file server. It is set with format: scheme://host[:port][/path],
-e.g, <a href="https://api.example.com:8443/v1/supportbundles/">https://api.example.com:8443/v1/supportbundles/</a>. If scheme is not set, https is used by default.</p>
+<p>URL is the address of the SFTP server, for example sftp://files.example.com:22/upload.
+SFTP is the only supported scheme and may be omitted. The port is required.</p>
 </td>
 </tr>
 <tr>
@@ -4057,8 +4067,20 @@ e.g, <a href="https://api.example.com:8443/v1/supportbundles/">https://api.examp
 </td>
 <td>
 <p>HostPublicKey specifies the only host public key that will be accepted when connecting to
-the file server. If omitted, any host key will be accepted, which is not recommended.
-For SFTP, the key must be formatted for use in the SSH wire protocol according to RFC 4253, section 6.6.</p>
+the SFTP server. It is required unless InsecureSkipHostKeyVerification is true. It must use
+the SSH wire format defined in RFC 4253, section 6.6.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>insecureSkipHostKeyVerification</code></br>
+<em>
+bool
+</em>
+</td>
+<td>
+<p>InsecureSkipHostKeyVerification disables verification of the SFTP server&rsquo;s identity.
+It defaults to false and may only be set to true when HostPublicKey is omitted.</p>
 </td>
 </tr>
 </tbody>
@@ -5207,8 +5229,7 @@ string
 </em>
 </td>
 <td>
-<p>The URL of the file server. It is set with format: scheme://host[:port][/path],
-e.g., <a href="https://api.example.com:8443/v1/packets/">https://api.example.com:8443/v1/packets/</a>. Currently only <code>sftp</code> protocol is supported.</p>
+<p>URL is the address of the SFTP server, for example sftp://files.example.com:22/upload.</p>
 </td>
 </tr>
 <tr>
@@ -5220,8 +5241,20 @@ e.g., <a href="https://api.example.com:8443/v1/packets/">https://api.example.com
 </td>
 <td>
 <p>HostPublicKey specifies the only host public key that will be accepted when connecting to
-the file server. If omitted, any host key will be accepted, which is not recommended.
-For SFTP, the key must be formatted for use in the SSH wire protocol according to RFC 4253, section 6.6.</p>
+the SFTP server. It is required unless InsecureSkipHostKeyVerification is true. It must use
+the SSH wire format defined in RFC 4253, section 6.6.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>insecureSkipHostKeyVerification</code></br>
+<em>
+bool
+</em>
+</td>
+<td>
+<p>InsecureSkipHostKeyVerification disables verification of the SFTP server&rsquo;s identity.
+It defaults to false and may only be set to true when HostPublicKey is omitted.</p>
 </td>
 </tr>
 </tbody>
@@ -14512,5 +14545,5 @@ string
 <hr/>
 <p><em>
 Generated with <code>gen-crd-api-reference-docs</code>
-on git commit <code>8340948</code>.
+on git commit <code>8ae9521</code>.
 </em></p>
