@@ -8517,8 +8517,10 @@ SubnetInfo
 </em>
 </td>
 <td>
-<p>The Subnet info of this IP pool. If set, all IP ranges in the IP pool should share the same subnet attributes.
-Currently, it&rsquo;s only used when an IP is allocated from the pool for Egress, and is ignored otherwise.</p>
+<p>The subnet information of this IP pool. If set, all IP ranges in the pool should share the same subnet attributes.
+Egress uses these attributes to route traffic. The gateway IP is reserved when it is included in an IP range,
+and cannot be allocated to either an Egress or a Service.
+SubnetInfo cannot be added or removed after creation. Gateway and PrefixLength are immutable, but VLAN can be updated.</p>
 </td>
 </tr>
 <tr>
@@ -10020,8 +10022,10 @@ SubnetInfo
 </em>
 </td>
 <td>
-<p>The Subnet info of this IP pool. If set, all IP ranges in the IP pool should share the same subnet attributes.
-Currently, it&rsquo;s only used when an IP is allocated from the pool for Egress, and is ignored otherwise.</p>
+<p>The subnet information of this IP pool. If set, all IP ranges in the pool should share the same subnet attributes.
+Egress uses these attributes to route traffic. The gateway IP is reserved when it is included in an IP range,
+and cannot be allocated to either an Egress or a Service.
+SubnetInfo cannot be added or removed after creation. Gateway and PrefixLength are immutable, but VLAN can be updated.</p>
 </td>
 </tr>
 <tr>
@@ -13307,7 +13311,9 @@ The ranges may contain IPv4 addresses, IPv6 addresses, or both.</p>
 <em>(Optional)</em>
 <p>Subnets specifies the subnet attributes for each IP family. At most one entry per family is allowed. When
 omitted, the allocated IPs are assumed to be on the same subnet as the hosting Node, and no separate subnet gateway
-or VLAN is configured.</p>
+or VLAN is configured. Each gateway is reserved when it is included in an IP range and cannot be allocated
+to either an Egress or a Service. Subnets cannot be added or removed after creation, and their Gateway and
+PrefixLength fields are immutable. VLAN updates and reordering of existing entries are allowed.</p>
 </td>
 </tr>
 <tr>
@@ -13626,7 +13632,9 @@ The ranges may contain IPv4 addresses, IPv6 addresses, or both.</p>
 <em>(Optional)</em>
 <p>Subnets specifies the subnet attributes for each IP family. At most one entry per family is allowed. When
 omitted, the allocated IPs are assumed to be on the same subnet as the hosting Node, and no separate subnet gateway
-or VLAN is configured.</p>
+or VLAN is configured. Each gateway is reserved when it is included in an IP range and cannot be allocated
+to either an Egress or a Service. Subnets cannot be added or removed after creation, and their Gateway and
+PrefixLength fields are immutable. VLAN updates and reordering of existing entries are allowed.</p>
 </td>
 </tr>
 <tr>
@@ -14545,5 +14553,5 @@ string
 <hr/>
 <p><em>
 Generated with <code>gen-crd-api-reference-docs</code>
-on git commit <code>efc518c</code>.
+on git commit <code>5e93c27</code>.
 </em></p>
