@@ -48,6 +48,8 @@ Resource Types:
 </li><li>
 <a href="#controlplane.antrea.io/v1beta2.NodeStatsSummary">NodeStatsSummary</a>
 </li><li>
+<a href="#controlplane.antrea.io/v1beta2.PodPolicyRealization">PodPolicyRealization</a>
+</li><li>
 <a href="#controlplane.antrea.io/v1beta2.SupportBundleCollection">SupportBundleCollection</a>
 </li></ul>
 <h3 id="controlplane.antrea.io/v1beta2.AddressGroup">AddressGroup
@@ -823,6 +825,100 @@ Refer to the Kubernetes API documentation for the fields of the
 </td>
 <td>
 <p>Multicast group information collected from the Node.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controlplane.antrea.io/v1beta2.PodPolicyRealization">PodPolicyRealization
+</h3>
+<p>
+<p>PodPolicyRealization tells an antrea-agent which NetworkPolicies must be realized for a Pod
+before the Pod&rsquo;s network is set up, so that the Pod cannot bypass them while it starts.
+It only covers policies that select the Pod through their appliedTo. Policies that reference
+the Pod as a rule peer are not included, as their members are computed from the Pod IPs, which
+are not known until the Pod&rsquo;s network has been set up.
+The UID in its metadata is the UID of the Pod, which lets the agent tell the Pod apart from a
+previous Pod with the same name.</p>
+</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>apiVersion</code></br>
+string</td>
+<td>
+<code>
+controlplane.antrea.io/v1beta2
+</code>
+</td>
+</tr>
+<tr>
+<td>
+<code>kind</code></br>
+string
+</td>
+<td><code>PodPolicyRealization</code></td>
+</tr>
+<tr>
+<td>
+<code>metadata</code></br>
+<em>
+<a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#objectmeta-v1-meta">
+Kubernetes meta/v1.ObjectMeta
+</a>
+</em>
+</td>
+<td>
+Refer to the Kubernetes API documentation for the fields of the
+<code>metadata</code> field.
+</td>
+</tr>
+<tr>
+<td>
+<code>appliedToGroups</code></br>
+<em>
+[]string
+</em>
+</td>
+<td>
+<p>AppliedToGroups is the names of the AppliedToGroups that select the Pod. The agent must have
+received all of them, with the Pod as a member, before enabling the Pod&rsquo;s network.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>networkPolicies</code></br>
+<em>
+<a href="#controlplane.antrea.io/v1beta2.PolicyRealizationRef">
+[]PolicyRealizationRef
+</a>
+</em>
+</td>
+<td>
+<p>NetworkPolicies is the NetworkPolicies whose appliedTo selects the Pod. The agent must have
+received each of them at the given generation, and realized their rules, before enabling the
+Pod&rsquo;s network. Without this, the agent could not tell &ldquo;no policy applies to this Pod&rdquo; apart
+from &ldquo;this Pod&rsquo;s policies have not been received yet&rdquo;.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>staticPodUID</code></br>
+<em>
+<a href="https://godoc.org/k8s.io/apimachinery/pkg/types#UID">
+k8s.io/apimachinery/pkg/types.UID
+</a>
+</em>
+</td>
+<td>
+<p>StaticPodUID is the UID that kubelet and the container runtime know the Pod by. It is only
+set for a mirror Pod, i.e. the Pod that the API server has for a static Pod, whose UID differs.</p>
 </td>
 </tr>
 </tbody>
@@ -2438,6 +2534,65 @@ string
 </td>
 <td>
 <p>The Namespace of this Pod.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controlplane.antrea.io/v1beta2.PolicyRealizationRef">PolicyRealizationRef
+</h3>
+<p>
+(<em>Appears on:</em>
+<a href="#controlplane.antrea.io/v1beta2.PodPolicyRealization">PodPolicyRealization</a>)
+</p>
+<p>
+<p>PolicyRealizationRef identifies a specific generation of a NetworkPolicy, and the rules of the
+NetworkPolicy that apply to a Pod.</p>
+</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>uid</code></br>
+<em>
+<a href="https://godoc.org/k8s.io/apimachinery/pkg/types#UID">
+k8s.io/apimachinery/pkg/types.UID
+</a>
+</em>
+</td>
+<td>
+<p>UID of the internal NetworkPolicy.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>generation</code></br>
+<em>
+int64
+</em>
+</td>
+<td>
+<p>Generation of the internal NetworkPolicy.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>appliedToGroups</code></br>
+<em>
+[]string
+</em>
+</td>
+<td>
+<p>AppliedToGroups is the names of the AppliedToGroups that select the Pod and that a rule of the
+NetworkPolicy applies to, either through the rule&rsquo;s own AppliedToGroups or, for a rule without
+them, through the AppliedToGroups of the NetworkPolicy. The agent must have received the
+NetworkPolicy with a rule applied to each of them: antrea-controller can add an
+AppliedToGroup, and the rules using it, to a NetworkPolicy without changing its generation.</p>
 </td>
 </tr>
 </tbody>
@@ -14553,5 +14708,5 @@ string
 <hr/>
 <p><em>
 Generated with <code>gen-crd-api-reference-docs</code>
-on git commit <code>5e93c27</code>.
+on git commit <code>18c9269</code>.
 </em></p>
