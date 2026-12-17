@@ -33,6 +33,33 @@ entries:
       artifacthub.io/operator: "false"
       artifacthub.io/prerelease: "false"
     apiVersion: v2
+    appVersion: 2.7.1
+    created: "2026-12-17T07:42:36.861642711Z"
+    description: Kubernetes networking based on Open vSwitch
+    digest: e9e7a2f0076ff358abcea35de6f300675560de4c8d3fa97099932950910098b5
+    home: https://antrea.io/
+    icon: https://raw.githubusercontent.com/antrea-io/antrea/main/docs/assets/logo/antrea_logo.svg
+    keywords:
+    - Kubernetes
+    - CNCF
+    - Networking
+    - CNI
+    - Security
+    - Open vSwitch
+    - OVS
+    kubeVersion: '>= 1.23.0-0'
+    name: antrea
+    sources:
+    - https://github.com/antrea-io/antrea
+    type: application
+    urls:
+    - https://github.com/antrea-io/antrea/releases/download/v2.7.1/antrea-chart.tgz
+    version: 2.7.1
+  - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/operator: "false"
+      artifacthub.io/prerelease: "false"
+    apiVersion: v2
     appVersion: 2.7.0
     created: "2026-08-15T01:33:36.2258646Z"
     description: Kubernetes networking based on Open vSwitch
@@ -4138,4 +4165,4 @@ entries:
     urls:
     - https://github.com/antrea-io/theia/releases/download/v0.2.0-alpha.0/theia-chart.tgz
     version: 0.2.0-alpha.0
-generated: "2026-12-17T07:42:23.031626605Z"
+generated: "2026-12-17T07:42:36.858941991Z"
